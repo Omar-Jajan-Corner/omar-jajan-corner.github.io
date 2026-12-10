@@ -172,8 +172,70 @@
         <!-- Dirender melalui JS -->
       </div>
 
+      <!-- Banner Koneksi Halus (Jika sinkronisasi awal timeout / offline) -->
+      <div id="initialSyncNotice" class="hidden rounded-2xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-amber-900">
+        <span id="initialSyncNoticeText">Menampilkan data lokal karena koneksi cloud lambat.</span>
+        <button
+          type="button"
+          onclick="pullFromCloud(false)"
+          class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300/80 text-amber-950 font-bold transition"
+        >
+          Muat Ulang
+        </button>
+      </div>
+
+      <!-- Kerangka Loading Sinkronisasi Awal (Anti-Flash Template Bawaan) -->
+      <div id="initialSyncSkeleton" class="hidden space-y-4">
+        <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5 flex items-center gap-3 shadow-2xs">
+          <span class="w-4 h-4 rounded-full border-2 border-[#14452F] border-t-[#F4B400] animate-spin shrink-0"></span>
+          <div class="min-w-0">
+            <p class="font-heading text-xs sm:text-sm font-bold text-[#14452F]">Menyinkronkan katalog dari cloud...</p>
+            <p class="text-[11px] text-slate-500">Memuat menu, foto, dan harga terbaru untuk Anda</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/70 overflow-hidden shadow-2xs animate-pulse">
+            <div class="aspect-[4/3] w-full bg-[#E8F3E8]"></div>
+            <div class="p-3 space-y-2">
+              <div class="h-2.5 w-16 rounded-full bg-slate-200"></div>
+              <div class="h-3.5 w-4/5 rounded-full bg-slate-200"></div>
+              <div class="h-4 w-1/2 rounded-full bg-[#E8F3E8] mt-2"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-100 mt-1"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/70 overflow-hidden shadow-2xs animate-pulse">
+            <div class="aspect-[4/3] w-full bg-[#E8F3E8]"></div>
+            <div class="p-3 space-y-2">
+              <div class="h-2.5 w-16 rounded-full bg-slate-200"></div>
+              <div class="h-3.5 w-3/4 rounded-full bg-slate-200"></div>
+              <div class="h-4 w-1/2 rounded-full bg-[#E8F3E8] mt-2"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-100 mt-1"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/70 overflow-hidden shadow-2xs animate-pulse">
+            <div class="aspect-[4/3] w-full bg-[#E8F3E8]"></div>
+            <div class="p-3 space-y-2">
+              <div class="h-2.5 w-16 rounded-full bg-slate-200"></div>
+              <div class="h-3.5 w-4/5 rounded-full bg-slate-200"></div>
+              <div class="h-4 w-1/2 rounded-full bg-[#E8F3E8] mt-2"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-100 mt-1"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/70 overflow-hidden shadow-2xs animate-pulse">
+            <div class="aspect-[4/3] w-full bg-[#E8F3E8]"></div>
+            <div class="p-3 space-y-2">
+              <div class="h-2.5 w-16 rounded-full bg-slate-200"></div>
+              <div class="h-3.5 w-3/4 rounded-full bg-slate-200"></div>
+              <div class="h-4 w-1/2 rounded-full bg-[#E8F3E8] mt-2"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-100 mt-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Info Hasil & Jumlah Produk -->
-      <div class="flex items-center justify-between text-xs text-slate-500 px-0.5">
+      <div id="catalogMetaRow" class="flex items-center justify-between text-xs text-slate-500 px-0.5">
         <span id="catalogResultSummary">Menampilkan semua produk</span>
         <span id="catalogCountBadge" class="font-semibold text-[#0F4D13]">0 menu</span>
       </div>
@@ -1259,6 +1321,8 @@
     let currentModalQty = 1;
     let editorCurrentImageData = "";
     let cloudSyncState = HARDCODED_GAS_URL ? "idle" : "no-url";
+    let isInitialCloudSyncing = Boolean(HARDCODED_GAS_URL);
+    let hasCachedLocalData = false;
 
     // =========================================================================
     // UTILITAS UMUM & FORMATTER
@@ -1387,7 +1451,9 @@
         const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || "null");
         const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || "null");
 
-        products = Array.isArray(savedProducts) && savedProducts.length > 0
+        hasCachedLocalData = Array.isArray(savedProducts) && savedProducts.length > 0;
+
+        products = hasCachedLocalData
           ? savedProducts
           : [...DEFAULT_PRODUCTS];
 
@@ -1401,6 +1467,7 @@
 
         cart = Array.isArray(savedCart) ? savedCart : [];
       } catch (err) {
+        hasCachedLocalData = false;
         products = [...DEFAULT_PRODUCTS];
         categories = [...DEFAULT_CATEGORIES];
         settings = { ...DEFAULT_SETTINGS };
@@ -1489,17 +1556,29 @@
     // Tarik data terbaru dari Google Apps Script (GET)
     async function pullFromCloud(isAuto = false) {
       if (!HARDCODED_GAS_URL) {
+        isInitialCloudSyncing = false;
         updateSyncIndicators("no-url");
+        renderAllUI();
         return;
       }
 
+      const noticeEl = document.getElementById("initialSyncNotice");
+      if (noticeEl) noticeEl.classList.add("hidden");
+
       updateSyncIndicators("syncing", "Menarik data terbaru dari Google Sheets...");
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutMs = isAuto ? 6000 : 12000;
+      const timeoutId = controller
+        ? setTimeout(() => controller.abort(), timeoutMs)
+        : null;
+
       try {
         const sep = HARDCODED_GAS_URL.includes("?") ? "&" : "?";
         const url = `${HARDCODED_GAS_URL}${sep}action=getAll&t=${Date.now()}&_cb=${Math.random().toString(36).slice(2)}`;
         const response = await fetch(url, {
           method: "GET",
-          cache: "no-store"
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
         });
 
         if (!response.ok) {
@@ -1529,6 +1608,7 @@
             description: String(p.description || p.desc || ""),
             image: String(p.image || "")
           }));
+          hasCachedLocalData = true;
           updated = true;
         }
 
@@ -1553,10 +1633,11 @@
           updated = true;
         }
 
+        isInitialCloudSyncing = false;
         if (updated) {
           saveLocalState();
-          renderAllUI();
         }
+        renderAllUI();
 
         const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
         updateSyncIndicators("synced", `Berhasil menarik data cloud pukul ${timeStr} (${products.length} produk).`);
@@ -1564,10 +1645,28 @@
           showToast("Data berhasil diperbarui dari Cloud", "success");
         }
       } catch (err) {
-        updateSyncIndicators("error", `Gagal menarik data cloud: ${err.message}`);
-        if (!isAuto) {
+        const isTimeout = err && err.name === "AbortError";
+        const errMsg = isTimeout
+          ? "Waktu tunggu sinkronisasi cloud habis (6 detik)."
+          : `Gagal menarik data cloud: ${err.message}`;
+
+        isInitialCloudSyncing = false;
+        renderAllUI();
+        updateSyncIndicators("error", errMsg);
+
+        if (isAuto && noticeEl) {
+          const noticeText = document.getElementById("initialSyncNoticeText");
+          if (noticeText) {
+            noticeText.textContent = isTimeout
+              ? "Koneksi cloud lambat. Menampilkan katalog yang tersedia."
+              : "Tidak dapat terhubung ke cloud. Menampilkan katalog lokal.";
+          }
+          noticeEl.classList.remove("hidden");
+        } else if (!isAuto) {
           showToast("Gagal menarik data dari Cloud", "error");
         }
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
       }
     }
 
@@ -1678,6 +1777,12 @@
 
     function renderCategoryPills() {
       const container = document.getElementById("categoryPillsContainer");
+      if (isInitialCloudSyncing) {
+        container.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+      container.classList.remove("hidden");
       const allCats = ["Semua", ...categories];
 
       if (!allCats.includes(selectedCategory)) {
@@ -1731,8 +1836,21 @@
     function renderProductGrid() {
       const grid = document.getElementById("productGrid");
       const emptyEl = document.getElementById("emptyCatalogState");
+      const metaRow = document.getElementById("catalogMetaRow");
       const summaryEl = document.getElementById("catalogResultSummary");
       const countEl = document.getElementById("catalogCountBadge");
+      const skeletonEl = document.getElementById("initialSyncSkeleton");
+
+      if (isInitialCloudSyncing) {
+        if (skeletonEl) skeletonEl.classList.remove("hidden");
+        if (metaRow) metaRow.classList.add("hidden");
+        emptyEl.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      if (skeletonEl) skeletonEl.classList.add("hidden");
+      if (metaRow) metaRow.classList.remove("hidden");
 
       const q = searchQuery.toLowerCase();
       const filtered = products.filter((p) => {
@@ -2756,6 +2874,7 @@
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       loadLocalState();
+      isInitialCloudSyncing = Boolean(HARDCODED_GAS_URL);
       renderAllUI();
       updateSyncIndicators(HARDCODED_GAS_URL ? "idle" : "no-url");
 
