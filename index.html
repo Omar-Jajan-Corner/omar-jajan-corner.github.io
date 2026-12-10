@@ -307,102 +307,69 @@
         <section id="tab-cart" class="hidden space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="font-heading text-xl font-bold text-omarDark">Keranjang Belanja</h2>
-              <p class="text-xs text-omarDark/70 mt-0.5">
-                Atur jumlah pesanan dan metode pengambilan, lalu kirim otomatis via WhatsApp.
-              </p>
+              <h2 class="font-heading text-lg font-bold text-omarDark">Keranjang Belanja</h2>
+              <p class="text-xs text-omarDark/65">Periksa pesanan Anda sebelum mengirim ke WhatsApp.</p>
             </div>
             <button
               type="button"
               id="cartBackToCatalogBtn"
-              class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-omarWhite hover:bg-omarSoftGreen border border-omarBorder text-omarDark text-xs font-bold transition"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-omarWhite border border-omarBorder text-xs font-bold text-omarGreen hover:bg-omarSoftGreen transition"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path>
               </svg>
-              <span>Katalog</span>
+              <span>Tambah Kue</span>
             </button>
           </div>
 
-          <!-- Daftar Item Keranjang -->
-          <div id="cartItemsList" class="space-y-3">
-            <!-- Dirender otomatis oleh JavaScript -->
-          </div>
-
-          <!-- Keadaan Keranjang Kosong -->
           <div id="emptyCartState" class="py-12 px-5 text-center bg-omarWhite rounded-2xl border border-omarBorder shadow-card">
             <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-omarSoftGreen flex items-center justify-center text-omarGreen" aria-hidden="true">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
               </svg>
             </div>
-            <h3 class="font-heading text-lg font-bold text-omarDark">Keranjang Masih Kosong</h3>
+            <h3 class="font-heading text-base font-bold text-omarDark">Keranjang masih kosong</h3>
             <p class="text-xs text-omarDark/65 mt-1 max-w-xs mx-auto">
-              Tambahkan aneka kue kering, kue basah, cake &amp; brownies, atau hampers dari katalog.
+              Pilih aneka kue kering, kue basah, brownies, atau hampers dari katalog.
             </p>
             <button
               type="button"
               id="backToCatalogBtn"
-              class="mt-5 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite text-sm font-bold transition"
+              class="mt-4 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite text-xs font-bold transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-              </svg>
-              <span>Jelajahi Katalog</span>
+              Lihat Katalog Kue
             </button>
           </div>
 
-          <!-- Ringkasan & Form Checkout WhatsApp -->
+          <div id="cartItemsList" class="space-y-3"></div>
+
           <div id="cartCheckoutSection" class="hidden space-y-4">
-            <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-2">
-              <div class="flex items-center justify-between text-xs text-omarDark/75">
-                <span>Jumlah Item</span>
-                <span id="cartTotalQtyLabel" class="font-bold text-omarDark">0 item</span>
-              </div>
-              <div class="flex items-center justify-between text-xs text-omarDark/75">
-                <span>Metode Pesanan</span>
-                <span id="cartMethodSummaryLabel" class="font-bold text-omarGreen">Ambil di Tempat</span>
-              </div>
-              <div class="border-t border-dashed border-omarBorder pt-2.5 flex items-center justify-between">
-                <span class="font-heading text-sm font-bold text-omarDark">Subtotal Pesanan</span>
-                <span id="cartTotalPriceLabel" class="text-lg font-extrabold text-omarGreen">Rp 0</span>
+            <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3">
+              <span class="block text-xs font-extrabold text-omarDark uppercase tracking-wider">
+                Metode Pengambilan
+              </span>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-delivery-method="Ambil di Tempat"
+                  class="delivery-method-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-omarGreen bg-omarGreen/10 text-omarDark text-xs font-bold transition"
+                >
+                  <span>Ambil di Tempat</span>
+                </button>
+                <button
+                  type="button"
+                  data-delivery-method="Diantar (Delivery)"
+                  class="delivery-method-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-omarBorder bg-omarSurface text-omarDark/75 hover:border-omarGreen/50 text-xs font-bold transition"
+                >
+                  <span>Diantar (Delivery)</span>
+                </button>
               </div>
             </div>
 
-            <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3.5">
-              <h3 class="font-heading text-base font-bold text-omarDark border-b border-omarBorder pb-2">
-                Detail Pemesanan
-              </h3>
-
-              <!-- Pilihan Metode Ambil di Tempat atau Diantar (Delivery) -->
-              <div>
-                <span class="block text-xs font-bold text-omarDark mb-1.5">
-                  Metode Ambil atau Antar <span class="text-red-600">*</span>
-                </span>
-                <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    data-delivery-method="Ambil di Tempat"
-                    class="delivery-method-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-omarGreen bg-omarGreen/10 text-omarDark text-xs font-bold transition"
-                  >
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M4 9h16v11H4V9zm5 11v-6h6v6"></path>
-                    </svg>
-                    <span>Ambil di Tempat</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-delivery-method="Diantar (Delivery)"
-                    class="delivery-method-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-omarBorder bg-omarSurface text-omarDark/75 hover:border-omarGreen/50 text-xs font-bold transition"
-                  >
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
-                    </svg>
-                    <span>Diantar (Delivery)</span>
-                  </button>
-                </div>
-              </div>
-
+            <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3">
+              <span class="block text-xs font-extrabold text-omarDark uppercase tracking-wider">
+                Data Pemesan
+              </span>
               <div>
                 <label for="customerNameInput" class="block text-xs font-bold text-omarDark mb-1">
                   Nama Pemesan <span class="text-red-600">*</span>
@@ -410,32 +377,46 @@
                 <input
                   type="text"
                   id="customerNameInput"
-                  placeholder="Contoh: Rina Wijaya"
+                  placeholder="Contoh: Ibu Rina"
                   class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
                 />
               </div>
-
               <div>
                 <label for="customerNoteInput" class="block text-xs font-bold text-omarDark mb-1">
-                  Alamat / Waktu / Catatan <span class="text-red-600">*</span>
+                  Alamat / Waktu Ambil / Catatan <span class="text-red-600">*</span>
                 </label>
                 <textarea
                   id="customerNoteInput"
-                  rows="3"
-                  placeholder="Contoh: Diantar ke Jl. Kawi No. 12 besok jam 09.00 WIB..."
+                  rows="2"
+                  placeholder="Contoh: Ambil besok jam 10.00 WIB / Kirim ke Jl. Merdeka No. 12..."
                   class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
                 ></textarea>
+              </div>
+            </div>
+
+            <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-omarDark/75">
+                <span>Total Item</span>
+                <span id="cartTotalQtyLabel" class="font-bold text-omarDark">0 item</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-omarDark/75">
+                <span>Metode</span>
+                <span id="cartMethodSummaryLabel" class="font-bold text-omarDark">Ambil di Tempat</span>
+              </div>
+              <div class="pt-2 border-t border-omarBorder flex items-center justify-between">
+                <span class="text-sm font-bold text-omarDark">Subtotal Pesanan</span>
+                <span id="cartTotalPriceLabel" class="font-heading text-lg font-bold text-omarGreen">Rp 0</span>
               </div>
 
               <button
                 type="button"
                 id="checkoutWaBtn"
-                class="w-full py-3.5 px-4 rounded-xl bg-omarGreen hover:bg-omarDark active:scale-[0.99] text-omarWhite font-bold text-sm flex items-center justify-center gap-2 shadow-md transition"
+                class="w-full mt-2 py-3.5 px-4 rounded-xl bg-omarGreen hover:bg-omarDark active:scale-[0.99] text-omarWhite font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition"
               >
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                <svg class="w-4 h-4 shrink-0 text-omarGold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
                 </svg>
-                <span>Pesan via WhatsApp</span>
+                <span>Kirim Pesanan via WhatsApp</span>
               </button>
             </div>
           </div>
@@ -443,31 +424,9 @@
 
         <!-- TAB CUSTOMER 3: INFO TOKO -->
         <section id="tab-info" class="hidden space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="font-heading text-xl font-bold text-omarDark">Info Toko</h2>
-              <p class="text-xs text-omarDark/70 mt-0.5">
-                Profil toko, jadwal operasional, layanan pickup/delivery, dan kontak WhatsApp.
-              </p>
-            </div>
-            <button
-              type="button"
-              id="infoBackToCatalogBtn"
-              class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-omarWhite hover:bg-omarSoftGreen border border-omarBorder text-omarDark text-xs font-bold transition"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-              </svg>
-              <span>Katalog</span>
-            </button>
-          </div>
-
-          <div class="bg-gradient-to-br from-omarDark to-omarGreen text-omarWhite rounded-3xl p-5 text-center shadow-card">
-            <span class="inline-block px-3 py-1 rounded-full bg-omarDark/65 border border-omarGold/50 text-omarGold text-[11px] font-bold mb-2.5">
-              Profil Toko
-            </span>
-            <div class="flex items-center justify-center gap-2.5">
-              <svg viewBox="0 0 100 100" class="w-8 h-8 shrink-0" aria-hidden="true">
+          <div class="rounded-2xl bg-gradient-to-b from-omarDark to-omarGreen text-omarWhite p-5 shadow-card">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 100 100" class="w-11 h-11 shrink-0" aria-hidden="true">
                 <defs>
                   <clipPath id="omarLogoClipInfo">
                     <circle cx="50" cy="50" r="50"></circle>
@@ -479,88 +438,100 @@
                   <path d="M0 70C17 55 41 56 55 77C59 84 57 93 52 100H0Z"></path>
                 </g>
               </svg>
-              <h2 id="infoStoreHeading" class="omar-page-title text-2xl">
-                Omar Jajan Corner
-              </h2>
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-omarDark/75 border border-omarGold/40 text-omarGold text-[10px] font-bold uppercase tracking-wider mb-1">
+                  Profil Toko
+                </span>
+                <h2 id="infoStoreHeading" class="omar-page-title text-xl truncate">Omar Jajan Corner</h2>
+              </div>
             </div>
-            <p id="infoTagline" class="text-xs text-omarWhite/85 mt-1.5 leading-relaxed max-w-xs mx-auto"></p>
+            <p id="infoTagline" class="text-xs text-omarWhite/85 mt-3 leading-relaxed">
+              Kue kering, kue basah, cake &amp; brownies, serta hampers rumahan yang higienis dan fresh setiap hari.
+            </p>
           </div>
 
-          <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card divide-y divide-omarBorder text-sm">
-            <div class="py-3 first:pt-0 flex items-start gap-3">
-              <span class="w-8 h-8 rounded-lg bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+          <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3.5 text-xs">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-              </span>
+              </div>
               <div>
-                <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-omarDark">Jam Operasional</h3>
-                <p id="infoHours" class="text-xs text-omarDark/80 mt-1 leading-relaxed"></p>
+                <h3 class="font-heading text-sm font-bold text-omarDark">Jam Operasional</h3>
+                <p id="infoHours" class="text-omarDark/75 mt-0.5 leading-relaxed">
+                  Senin – Sabtu: 07.30 – 20.00 WIB<br />Minggu: 08.00 – 17.00 WIB
+                </p>
               </div>
             </div>
 
-            <div class="py-3 flex items-start gap-3">
-              <span class="w-8 h-8 rounded-lg bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+            <div class="flex items-start gap-3 pt-3 border-t border-omarBorder">
+              <div class="w-8 h-8 rounded-xl bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <circle cx="12" cy="11" r="3"></circle>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-              </span>
+              </div>
               <div>
-                <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-omarDark">Lokasi &amp; Layanan Pickup / Delivery</h3>
-                <p id="infoLocation" class="text-xs text-omarDark/80 mt-1 leading-relaxed"></p>
+                <h3 class="font-heading text-sm font-bold text-omarDark">Alamat &amp; Pengiriman</h3>
+                <p id="infoLocation" class="text-omarDark/75 mt-0.5 leading-relaxed">-</p>
               </div>
             </div>
 
-            <div class="py-3 flex items-start gap-3">
-              <span class="w-8 h-8 rounded-lg bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+            <div class="flex items-start gap-3 pt-3 border-t border-omarBorder">
+              <div class="w-8 h-8 rounded-xl bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-              </span>
+              </div>
               <div>
-                <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-omarDark">Catatan Pickup, Delivery &amp; Pre-Order</h3>
-                <p id="infoPreorderRule" class="text-xs text-omarDark/80 mt-1 leading-relaxed"></p>
+                <h3 class="font-heading text-sm font-bold text-omarDark">Ketentuan Pre-Order</h3>
+                <p id="infoPreorderRule" class="text-omarDark/75 mt-0.5 leading-relaxed">
+                  Tersedia Ambil di Tempat &amp; Diantar (Delivery).
+                </p>
               </div>
             </div>
 
-            <div class="py-3 last:pb-0 flex items-start gap-3">
-              <span class="w-8 h-8 rounded-lg bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+            <div class="flex items-start gap-3 pt-3 border-t border-omarBorder">
+              <div class="w-8 h-8 rounded-xl bg-omarSoftGreen text-omarGreen flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                 </svg>
-              </span>
+              </div>
               <div>
-                <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-omarDark">WhatsApp Pemesanan</h3>
-                <p id="infoWaNumber" class="text-xs font-bold text-omarGreen mt-1"></p>
+                <h3 class="font-heading text-sm font-bold text-omarDark">WhatsApp Pemesanan</h3>
+                <p id="infoWaNumber" class="font-bold text-omarGreen mt-0.5">+62 812-3456-7890</p>
               </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            id="infoChatAdminBtn"
-            class="w-full py-3.5 px-4 rounded-xl bg-omarGold hover:bg-omarGoldHover active:scale-[0.99] text-omarDark font-extrabold text-sm flex items-center justify-center gap-2 shadow-card transition"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-            </svg>
-            <span>Chat Admin di WhatsApp</span>
-          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="infoChatAdminBtn"
+              class="py-3 px-4 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite font-bold text-xs transition"
+            >
+              Chat WhatsApp Toko
+            </button>
+            <button
+              type="button"
+              id="infoBackToCatalogBtn"
+              class="py-3 px-4 rounded-xl bg-omarWhite hover:bg-omarSoftGreen border border-omarBorder text-omarDark font-bold text-xs transition"
+            >
+              Kembali ke Katalog
+            </button>
+          </div>
 
-          <!-- Pemicu Masuk Admin Halus di Bagian Bawah Halaman Info Toko -->
-          <div class="pt-2 pb-1 flex items-center justify-between px-1">
-            <span class="text-[11px] text-omarDark/50">Katalog Pelanggan</span>
+          <div class="pt-2 text-center">
             <button
               type="button"
               id="openAdminLoginBtn"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-omarWhite hover:bg-omarSoftGreen border border-omarBorder text-[11px] font-bold text-omarDark/75 hover:text-omarGreen transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-omarWhite border border-omarBorder text-[11px] font-bold text-omarDark/70 hover:text-omarGreen transition"
             >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
               </svg>
-              <span>Masuk Admin</span>
+              <span>Kelola Katalog (Admin)</span>
             </button>
           </div>
         </section>
@@ -568,125 +539,98 @@
       </div>
 
       <!-- =================================================================
-           B. HALAMAN ADMIN (TERPISAH DARI CUSTOMER, SETELAH LOGIN PIN)
+           B. HALAMAN ADMIN (TERLINDUNGI PIN/PASSWORD)
            ================================================================= -->
       <div id="adminWorkspace" class="hidden space-y-4">
-
-        <!-- Banner Identitas Halaman Admin -->
-        <div class="p-3.5 rounded-2xl bg-omarDark text-omarWhite border border-omarGold/50 shadow-card flex items-center justify-between gap-3">
+        <!-- Ringkasan Status Admin & Cloud -->
+        <div class="p-3.5 rounded-2xl bg-omarDark text-omarWhite border border-omarGreen/40 shadow-card flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-omarGold text-omarDark text-[10px] font-extrabold uppercase tracking-wider">
-                Halaman Admin
-              </span>
-              <span id="adminCloudStatusBadge" class="text-[11px] text-omarGold font-semibold truncate">Lokal (localStorage)</span>
-            </div>
-            <h2 class="font-heading text-base font-bold text-omarWhite leading-snug">
-              Kelola Katalog &amp; Pengaturan Toko
-            </h2>
-            <p class="text-[11px] text-omarWhite/75 mt-0.5">
-              Tersimpan ke perangkat &amp; tersinkronisasi dengan Google Sheets bila GAS aktif.
-            </p>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-omarWhite/70 block">Status Sinkronisasi</span>
+            <span id="adminCloudStatusBadge" class="text-[11px] text-omarGold font-semibold truncate block">
+              Lokal (localStorage)
+            </span>
           </div>
           <button
             type="button"
             id="adminPreviewCustomerBtn"
-            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-omarGold hover:bg-omarGoldHover text-omarDark text-xs font-extrabold transition"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-omarGold hover:bg-omarGoldHover text-omarDark text-xs font-extrabold transition"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-            </svg>
-            <span>Lihat Customer</span>
+            Lihat Katalog Customer
           </button>
         </div>
 
-        <!-- SUB-HALAMAN ADMIN 1: PRODUK -->
-        <section id="admin-section-products" class="space-y-4">
+        <!-- SUB-HALAMAN ADMIN 1: KELOLA PRODUK -->
+        <section id="admin-section-products" class="space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="font-heading text-lg font-bold text-omarDark">Daftar Produk Kue</h3>
-              <p id="adminProductSummary" class="text-xs text-omarDark/70">0 produk terdaftar</p>
+              <h2 class="font-heading text-base font-bold text-omarDark">Daftar Produk Kue</h2>
+              <p id="adminProductSummary" class="text-xs text-omarDark/65">0 produk</p>
             </div>
             <button
               type="button"
               id="openAddProductModalBtn"
-              class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite text-xs font-bold shadow-sm transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite text-xs font-bold shadow-xs transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" d="M12 5v14M5 12h14"></path>
               </svg>
               <span>Tambah Produk</span>
             </button>
           </div>
 
-          <!-- Pencarian Produk di Halaman Admin -->
-          <div class="relative">
-            <span class="absolute inset-y-0 left-3 flex items-center text-omarDark/50 pointer-events-none" aria-hidden="true">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-              </svg>
-            </span>
-            <input
-              type="text"
-              id="adminSearchProductInput"
-              placeholder="Cari produk di daftar admin..."
-              class="w-full pl-9 pr-3 py-2 bg-omarWhite border border-omarBorder rounded-xl text-xs text-omarDark focus:outline-none focus:border-omarGreen transition"
-            />
-          </div>
+          <input
+            type="text"
+            id="adminProductSearchInput"
+            placeholder="Cari produk di panel admin..."
+            class="w-full px-3.5 py-2.5 bg-omarWhite border border-omarBorder rounded-xl text-xs text-omarDark focus:outline-none focus:border-omarGreen transition"
+          />
 
-          <!-- List Produk Admin -->
-          <div id="adminProductList" class="space-y-3">
-            <!-- Dirender otomatis oleh JavaScript -->
-          </div>
+          <div id="adminProductList" class="space-y-2.5"></div>
         </section>
 
-        <!-- SUB-HALAMAN ADMIN 2: KATEGORI (TAMBAH, UBAH NAMA, HAPUS) -->
+        <!-- SUB-HALAMAN ADMIN 2: KELOLA KATEGORI -->
         <section id="admin-section-categories" class="hidden space-y-4">
-          <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3.5">
+          <div class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3">
             <div>
-              <h3 class="font-heading text-base font-bold text-omarDark">Kelola Kategori Produk</h3>
+              <h3 class="font-heading text-base font-bold text-omarDark">Kategori Produk</h3>
               <p class="text-xs text-omarDark/65 mt-0.5">
-                Tambah kategori baru, ubah nama kategori yang sudah ada, atau hapus kategori yang tidak dipakai.
+                Tambah, ubah nama, atau hapus kategori yang tampil di bilah filter pelanggan.
               </p>
             </div>
 
-            <div class="flex items-center gap-2">
+            <form id="adminAddCategoryForm" class="flex items-center gap-2">
               <input
                 type="text"
                 id="newCategoryInput"
-                placeholder="Nama kategori baru (misal: Roti Manis)"
-                class="flex-1 px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-xs text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+                required
+                placeholder="Nama kategori baru (mis. Jajan Pasar)..."
+                class="flex-1 min-w-0 px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-xs text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
               />
               <button
-                type="button"
-                id="addCategoryBtn"
+                type="submit"
                 class="shrink-0 px-4 py-2.5 rounded-xl bg-omarGreen hover:bg-omarDark text-omarWhite text-xs font-bold transition"
               >
-                + Tambah
+                Tambah
               </button>
-            </div>
+            </form>
 
-            <div id="adminCategoryManagerList" class="space-y-2 pt-1">
-              <!-- Dirender otomatis oleh JavaScript -->
-            </div>
+            <div id="adminCategoryManagerList" class="space-y-2 pt-1"></div>
           </div>
         </section>
 
-        <!-- SUB-HALAMAN ADMIN 3: PENGATURAN TOKO, WHATSAPP & GAS -->
+        <!-- SUB-HALAMAN ADMIN 3: PENGATURAN TOKO & WHATSAPP -->
         <section id="admin-section-store" class="hidden space-y-4">
           <form id="adminStoreForm" class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3.5">
             <div class="border-b border-omarBorder pb-2.5">
-              <h3 class="font-heading text-base font-bold text-omarDark">Pengaturan Toko, WhatsApp &amp; Cloud GAS</h3>
+              <h3 class="font-heading text-base font-bold text-omarDark">Profil Toko, WhatsApp &amp; Cloud GAS</h3>
               <p class="text-xs text-omarDark/65 mt-0.5">
-                Atur nama toko, tagline, nomor WhatsApp pesanan, alamat, jam buka, catatan pickup/delivery, PIN admin, dan URL Google Apps Script.
+                Informasi di bawah ini tampil pada halaman Info Toko dan pesan checkout WhatsApp.
               </p>
             </div>
 
             <div>
               <label for="adminStoreName" class="block text-xs font-bold text-omarDark mb-1">
-                Nama Toko <span class="text-red-600">*</span>
+                Nama Toko / Brand <span class="text-red-600">*</span>
               </label>
               <input
                 type="text"
@@ -698,7 +642,7 @@
 
             <div>
               <label for="adminStoreTagline" class="block text-xs font-bold text-omarDark mb-1">
-                Tagline / Deskripsi Singkat Toko
+                Deskripsi Singkat / Tagline Toko
               </label>
               <textarea
                 id="adminStoreTagline"
@@ -707,33 +651,17 @@
               ></textarea>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="adminWaNumber" class="block text-xs font-bold text-omarDark mb-1">
-                  Nomor WhatsApp (Format 628...) <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="adminWaNumber"
-                  required
-                  placeholder="6281234567890"
-                  class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
-                />
-              </div>
-
-              <div>
-                <label for="adminPinInput" class="block text-xs font-bold text-omarDark mb-1">
-                  PIN / Sandi Admin <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="adminPinInput"
-                  required
-                  minlength="4"
-                  placeholder="1234"
-                  class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-bold tracking-wider focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
-                />
-              </div>
+            <div>
+              <label for="adminWaNumber" class="block text-xs font-bold text-omarDark mb-1">
+                Nomor WhatsApp (Format 628...) <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="adminWaNumber"
+                required
+                placeholder="6281234567890"
+                class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+              />
             </div>
 
             <div>
@@ -791,6 +719,101 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
               </svg>
               <span>Simpan Pengaturan Toko</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- SUB-HALAMAN ADMIN 3B: GANTI PASSWORD / PIN ADMIN (TERPISAH & AMAN) -->
+        <section id="admin-section-security" class="hidden space-y-4">
+          <form id="adminChangePasswordForm" class="bg-omarWhite rounded-2xl p-4 border border-omarBorder shadow-card space-y-3.5">
+            <div class="border-b border-omarBorder pb-2.5">
+              <h3 class="font-heading text-base font-bold text-omarDark">Ganti Password / PIN Admin</h3>
+              <p class="text-xs text-omarDark/65 mt-0.5">
+                Verifikasi password/PIN saat ini terlebih dahulu. Setelah diubah, kredensial baru tidak akan ditampilkan di layar maupun kolom input.
+              </p>
+            </div>
+
+            <div>
+              <label for="currentAdminSecretInput" class="block text-xs font-bold text-omarDark mb-1">
+                Password / PIN Saat Ini <span class="text-red-600">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="currentAdminSecretInput"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Masukkan password/PIN saat ini..."
+                  class="w-full pl-3.5 pr-16 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-semibold tracking-wider focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+                />
+                <button
+                  type="button"
+                  data-toggle-secret="currentAdminSecretInput"
+                  class="toggle-secret-btn absolute right-2 px-2.5 py-1 rounded-lg bg-omarWhite border border-omarBorder text-[11px] font-bold text-omarDark/75 hover:text-omarGreen transition"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="newAdminSecretInput" class="block text-xs font-bold text-omarDark mb-1">
+                Password / PIN Baru (Minimal 4 karakter) <span class="text-red-600">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="newAdminSecretInput"
+                  required
+                  minlength="4"
+                  autocomplete="new-password"
+                  placeholder="Masukkan password/PIN baru..."
+                  class="w-full pl-3.5 pr-16 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-semibold tracking-wider focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+                />
+                <button
+                  type="button"
+                  data-toggle-secret="newAdminSecretInput"
+                  class="toggle-secret-btn absolute right-2 px-2.5 py-1 rounded-lg bg-omarWhite border border-omarBorder text-[11px] font-bold text-omarDark/75 hover:text-omarGreen transition"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="confirmAdminSecretInput" class="block text-xs font-bold text-omarDark mb-1">
+                Konfirmasi Password / PIN Baru <span class="text-red-600">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  id="confirmAdminSecretInput"
+                  required
+                  minlength="4"
+                  autocomplete="new-password"
+                  placeholder="Ketik ulang password/PIN baru..."
+                  class="w-full pl-3.5 pr-16 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-semibold tracking-wider focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+                />
+                <button
+                  type="button"
+                  data-toggle-secret="confirmAdminSecretInput"
+                  class="toggle-secret-btn absolute right-2 px-2.5 py-1 rounded-lg bg-omarWhite border border-omarBorder text-[11px] font-bold text-omarDark/75 hover:text-omarGreen transition"
+                >
+                  Lihat
+                </button>
+              </div>
+            </div>
+
+            <p id="changePasswordFeedback" class="hidden text-xs font-bold rounded-xl px-3 py-2.5"></p>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-omarGreen hover:bg-omarDark active:scale-[0.99] text-omarWhite font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+              <span>Perbarui Password / PIN Admin</span>
             </button>
           </form>
         </section>
@@ -961,7 +984,7 @@
       </div>
 
       <!-- Navigasi Bawah Khusus Admin -->
-      <div id="adminBottomNav" class="hidden grid-cols-5 gap-1">
+      <div id="adminBottomNav" class="hidden grid-cols-6 gap-1">
         <button
           type="button"
           data-admin-tab="products"
@@ -994,6 +1017,17 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
           </svg>
           <span class="text-[10px] font-bold truncate">Toko &amp; WA</span>
+        </button>
+
+        <button
+          type="button"
+          data-admin-tab="security"
+          class="admin-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-omarDark/65 hover:text-omarGreen transition"
+        >
+          <svg class="w-4 h-4 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span class="text-[10px] font-bold truncate">Password</span>
         </button>
 
         <button
@@ -1158,7 +1192,7 @@
               </h3>
             </div>
             <p class="text-[11px] text-omarWhite/85 mt-1">
-              Masuk Admin — PIN default: <span id="hintDefaultPin" class="font-bold text-omarGold">1234</span>
+              Masuk Admin — PIN bawaan awal: <span id="hintDefaultPin" class="font-bold text-omarGold">1234</span>
             </p>
           </div>
           <button
@@ -1176,18 +1210,26 @@
         <form id="adminLoginForm" class="p-5 space-y-3">
           <div>
             <label for="adminLoginPinInput" class="block text-xs font-bold text-omarDark mb-1">
-              PIN / Sandi Admin
+              PIN / Password Admin
             </label>
-            <input
-              type="password"
-              id="adminLoginPinInput"
-              inputmode="numeric"
-              autocomplete="current-password"
-              placeholder="Masukkan PIN admin..."
-              class="w-full px-3.5 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-bold tracking-widest focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
-            />
+            <div class="relative flex items-center">
+              <input
+                type="password"
+                id="adminLoginPinInput"
+                autocomplete="current-password"
+                placeholder="Masukkan PIN atau password admin..."
+                class="w-full pl-3.5 pr-16 py-2.5 bg-omarSurface border border-omarBorder rounded-xl text-sm text-omarDark font-bold tracking-widest focus:outline-none focus:border-omarGreen focus:bg-omarWhite transition"
+              />
+              <button
+                type="button"
+                data-toggle-secret="adminLoginPinInput"
+                class="toggle-secret-btn absolute right-2 px-2.5 py-1 rounded-lg bg-omarWhite border border-omarBorder text-[11px] font-bold text-omarDark/75 hover:text-omarGreen transition"
+              >
+                Lihat
+              </button>
+            </div>
             <p id="adminLoginError" class="hidden text-xs font-semibold text-red-600 mt-1.5">
-              PIN salah. Silakan coba kembali.
+              PIN atau password salah. Silakan coba kembali.
             </p>
           </div>
 
@@ -1442,7 +1484,7 @@
        ===================================================================== -->
   <script>
     // URL opsional Web App Google Apps Script (bisa diisi langsung di sini atau via tab Toko & WA di Admin)
-    const HARDCODED_GAS_URL = "https://script.google.com/macros/s/AKfycbzxWhmWGLzuRRN9Cc6smK53ZWX44OTCFS7Do0zLdxC41v6f9cVpZ-spfGEO8WsNQWUm/exec";
+    const HARDCODED_GAS_URL = "";
 
     // Batas aman karakter Base64 per sel Google Sheets (maksimal 50.000 karakter)
     const SHEETS_SAFE_BASE64_LIMIT = 45000;
@@ -1465,7 +1507,8 @@
       address: "Jl. Kawi No. 45, Klojen, Kota Malang",
       hours: "Senin – Sabtu: 07.30 – 20.00 WIB\nMinggu: 08.00 – 17.00 WIB",
       pickupDeliveryInfo: "Tersedia Ambil di Tempat di toko maupun Diantar (Delivery) area sekitar. Kue basah & hampers disarankan pre-order H-1 sebelum jam 16.00 WIB.",
-      adminPin: "1234"
+      adminPin: "1234",
+      adminSecretHash: ""
     };
 
     // Kategori default
@@ -1651,18 +1694,72 @@
         }
       }
 
-      function loadProductsData() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-          if (!raw) {
-            const seeded = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(seeded));
-            return seeded;
+      // Hashing SHA-256 kredensial admin agar kredensial baru tidak disimpan sebagai teks polos di UI/export
+      async function hashSecretValue(secretText) {
+        const clean = String(secretText || "").trim();
+        if (!clean) return "";
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+          const encoder = new TextEncoder();
+          const digest = await window.crypto.subtle.digest("SHA-256", encoder.encode(clean));
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+        // Fallback hash deterministik sederhana bila crypto.subtle tidak tersedia
+        let hash = 2166136261;
+        for (let i = 0; i < clean.length; i++) {
+          hash ^= clean.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return "fnv1a_" + (hash >>> 0).toString(16);
+      }
+
+      // Verifikasi input PIN/password terhadap hash tersimpan atau kompatibilitas PIN awal
+      async function verifyAdminSecret(enteredSecret) {
+        const cleanEntered = String(enteredSecret || "").trim();
+        if (!cleanEntered) return false;
+        const enteredHash = await hashSecretValue(cleanEntered);
+        if (storeConfig.adminSecretHash) {
+          return enteredHash === String(storeConfig.adminSecretHash).trim();
+        }
+        const legacyPin = String(storeConfig.adminPin || "1234").trim();
+        if (cleanEntered === legacyPin) {
+          storeConfig.adminSecretHash = enteredHash;
+          storeConfig.adminPin = "";
+          localStorage.setItem(STORAGE_KEYS.STORE, JSON.stringify(storeConfig));
+          return true;
+        }
+        return false;
+      }
+
+      // Reset kolom & pesan halaman ganti password/PIN tanpa pernah menampilkan kredensial baru
+      function resetChangePasswordForm(feedbackMessage = "", isSuccess = false) {
+        const curInput = document.getElementById("currentAdminSecretInput");
+        const newInput = document.getElementById("newAdminSecretInput");
+        const confInput = document.getElementById("confirmAdminSecretInput");
+        const feedbackEl = document.getElementById("changePasswordFeedback");
+
+        [curInput, newInput, confInput].forEach((inp) => {
+          if (!inp) return;
+          inp.value = "";
+          inp.type = "password";
+        });
+
+        document.querySelectorAll('#adminChangePasswordForm .toggle-secret-btn').forEach((btn) => {
+          btn.textContent = "Lihat";
+        });
+
+        if (feedbackEl) {
+          if (feedbackMessage) {
+            feedbackEl.textContent = feedbackMessage;
+            feedbackEl.className = isSuccess
+              ? "text-xs font-bold rounded-xl px-3 py-2.5 bg-omarSoftGreen text-omarGreen border border-omarGreen/30"
+              : "text-xs font-bold rounded-xl px-3 py-2.5 bg-red-50 text-red-700 border border-red-200";
+            feedbackEl.classList.remove("hidden");
+          } else {
+            feedbackEl.textContent = "";
+            feedbackEl.classList.add("hidden");
           }
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        } catch (err) {
-          return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
         }
       }
 
@@ -1681,6 +1778,23 @@
         }
       }
 
+      function loadProductsData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+          if (!raw) {
+            const seeded = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(seeded));
+            return seeded;
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length > 0
+            ? parsed
+            : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        } catch (err) {
+          return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        }
+      }
+
       // Perbarui tampilan status sinkronisasi Cloud (GAS)
       function updateGasStatusUI(statusText, detailText, isError = false) {
         const gasUrl = getActiveGasUrl();
@@ -1696,8 +1810,8 @@
         if (cloudBadgeEl) {
           cloudBadgeEl.textContent = statusText || (gasUrl ? "GAS Terhubung" : "Lokal (localStorage)");
           cloudBadgeEl.className = isError
-            ? "text-[11px] text-red-300 font-semibold truncate"
-            : "text-[11px] text-omarGold font-semibold truncate";
+            ? "text-[11px] text-red-300 font-semibold truncate block"
+            : "text-[11px] text-omarGold font-semibold truncate block";
         }
 
         if (syncPillEl) {
@@ -1744,8 +1858,14 @@
           }
 
           let updated = false;
-          if (payload.store && typeof payload.store === "object") {
-            storeConfig = { ...DEFAULT_STORE_CONFIG, ...payload.store };
+          const incomingStore = payload.settings || payload.store;
+          if (incomingStore && typeof incomingStore === "object") {
+            const mergedStore = { ...DEFAULT_STORE_CONFIG, ...incomingStore };
+            if (!mergedStore.adminSecretHash && mergedStore.adminPin) {
+              mergedStore.adminSecretHash = await hashSecretValue(mergedStore.adminPin);
+              mergedStore.adminPin = "";
+            }
+            storeConfig = mergedStore;
             localStorage.setItem(STORAGE_KEYS.STORE, JSON.stringify(storeConfig));
             updated = true;
           }
@@ -1991,13 +2111,12 @@
           storeConfig.pickupDeliveryInfo || "Tersedia Ambil di Tempat & Diantar (Delivery).";
         document.getElementById("infoWaNumber").textContent =
           storeConfig.whatsappDisplay || `+${sanitizeWaNumber(storeConfig.whatsappNumber)}`;
-        document.getElementById("hintDefaultPin").textContent = storeConfig.adminPin || "1234";
+        document.getElementById("hintDefaultPin").textContent = storeConfig.adminSecretHash ? "tersimpan aman" : (storeConfig.adminPin || "1234");
 
-        // Isi nilai form pengaturan toko di halaman admin
+        // Isi nilai form pengaturan toko di halaman admin (tanpa menampilkan kredensial baru)
         document.getElementById("adminStoreName").value = storeConfig.name || "";
         document.getElementById("adminStoreTagline").value = storeConfig.tagline || "";
         document.getElementById("adminWaNumber").value = storeConfig.whatsappNumber || "";
-        document.getElementById("adminPinInput").value = storeConfig.adminPin || "1234";
         document.getElementById("adminGasUrlInput").value = getActiveGasUrl();
         document.getElementById("adminStoreAddress").value = storeConfig.address || "";
         document.getElementById("adminStoreHours").value = storeConfig.hours || "";
@@ -2056,8 +2175,9 @@
       // Perpindahan sub-tab di Halaman Admin
       function switchAdminSubTab(subTab) {
         activeAdminTab = subTab;
-        ["products", "categories", "store", "data"].forEach((key) => {
+        ["products", "categories", "store", "security", "data"].forEach((key) => {
           const sec = document.getElementById(`admin-section-${key}`);
+          if (!sec) return;
           if (key === subTab) {
             sec.classList.remove("hidden");
           } else {
@@ -2078,6 +2198,8 @@
 
         if (subTab === "categories") {
           renderAdminCategories();
+        } else if (subTab === "security") {
+          resetChangePasswordForm("", false);
         } else if (subTab === "data") {
           refreshJsonArea();
           updateGasStatusUI();
@@ -2737,15 +2859,14 @@
               variants
             };
           }
-          saveAllData("update_product");
           showToast("Produk diperbarui");
         } else {
-          const slugBase = name
+          const slugId = name
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-|-$/g, "");
-          const newProd = {
-            id: `${slugBase || "kue"}-${Date.now().toString().slice(-4)}`,
+            .replace(/(^-|-$)/g, "") || "produk";
+          products.unshift({
+            id: `${slugId}-${Date.now().toString().slice(-4)}`,
             name,
             category,
             price,
@@ -2756,52 +2877,60 @@
             image,
             emoji: "🍰",
             variants
-          };
-          products.unshift(newProd);
-          saveAllData("add_product");
+          });
           showToast("Produk baru ditambahkan");
         }
 
+        saveAllData(editId ? "edit_product" : "add_product");
         renderAdminProducts();
         closeAdminProductModal();
       });
 
-      // Tambah kategori baru di halaman admin
-      document.getElementById("addCategoryBtn").addEventListener("click", () => {
-        const input = document.getElementById("newCategoryInput");
-        const val = input.value.trim();
-        if (!val) {
-          showToast("Masukkan nama kategori");
-          return;
-        }
-        const exists = categories.some((c) => c.toLowerCase() === val.toLowerCase());
-        if (exists) {
-          showToast("Kategori sudah ada");
-          return;
-        }
-        categories.push(val);
-        input.value = "";
-        saveAllData("add_category");
-        renderAdminCategories();
-        showToast(`Kategori "${val}" ditambahkan`);
-      });
-
-      // Pencarian di halaman admin
-      document.getElementById("adminSearchProductInput").addEventListener("input", (e) => {
+      // Pencarian produk di panel admin
+      document.getElementById("adminProductSearchInput").addEventListener("input", (e) => {
         adminSearchQuery = e.target.value;
         renderAdminProducts();
       });
 
-      // Simpan pengaturan informasi toko, WhatsApp & URL GAS
+      // Tambah kategori baru di panel admin
+      document.getElementById("adminAddCategoryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById("newCategoryInput");
+        const newCat = inputEl.value.trim();
+        if (!newCat || newCat.toLowerCase() === "semua") {
+          showToast("Masukkan nama kategori yang valid");
+          return;
+        }
+        const exists = categories.some((c) => c.toLowerCase() === newCat.toLowerCase());
+        if (exists) {
+          showToast("Kategori sudah ada");
+          return;
+        }
+        categories.push(newCat);
+        inputEl.value = "";
+        saveAllData("add_category");
+        renderAdminCategories();
+        showToast(`Kategori "${newCat}" ditambahkan`);
+      });
+
+      // Tombol sinkronisasi manual Cloud GAS (Tarik & Kirim)
+      document.getElementById("pullFromCloudBtn").addEventListener("click", () => {
+        pullDataFromCloud(false);
+      });
+
+      document.getElementById("pushToCloudBtn").addEventListener("click", () => {
+        pushDataToCloud("manual_push", false);
+      });
+
+      // Simpan pengaturan informasi toko, WhatsApp & URL GAS (kredensial dikelola di tab Password terpisah)
       document.getElementById("adminStoreForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const nextName = document.getElementById("adminStoreName").value.trim();
         const nextWa = sanitizeWaNumber(document.getElementById("adminWaNumber").value.trim());
-        const nextPin = document.getElementById("adminPinInput").value.trim();
         const nextGasUrl = document.getElementById("adminGasUrlInput").value.trim();
 
-        if (!nextName || !nextWa || nextPin.length < 4) {
-          showToast("Nama toko, WhatsApp, dan PIN minimal 4 karakter wajib diisi");
+        if (!nextName || !nextWa) {
+          showToast("Nama toko dan nomor WhatsApp wajib diisi");
           return;
         }
 
@@ -2814,7 +2943,6 @@
           tagline: document.getElementById("adminStoreTagline").value.trim(),
           whatsappNumber: nextWa,
           whatsappDisplay: `+${nextWa}`,
-          adminPin: nextPin,
           address: document.getElementById("adminStoreAddress").value.trim(),
           hours: document.getElementById("adminStoreHours").value.trim(),
           pickupDeliveryInfo: document.getElementById("adminStorePickupDelivery").value.trim()
@@ -2825,20 +2953,77 @@
         showToast("Pengaturan toko tersimpan");
       });
 
-      // Tombol Tarik & Kirim Cloud pada tab Backup / Cloud Sync
-      document.getElementById("pullFromCloudBtn").addEventListener("click", () => {
-        pullDataFromCloud(false);
+      // Toggle lihat/sembunyikan password/PIN
+      document.querySelectorAll(".toggle-secret-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-toggle-secret");
+          const inputEl = document.getElementById(targetId);
+          if (!inputEl) return;
+          if (inputEl.type === "password") {
+            inputEl.type = "text";
+            btn.textContent = "Sembunyikan";
+          } else {
+            inputEl.type = "password";
+            btn.textContent = "Lihat";
+          }
+        });
       });
 
-      document.getElementById("pushToCloudBtn").addEventListener("click", () => {
-        pushDataToCloud("manual_push", false);
+      // Proses ganti password/PIN admin: verifikasi lama, simpan hash baru, lalu kosongkan semua input & jangan tampilkan kredensial baru
+      document.getElementById("adminChangePasswordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const currentSecret = document.getElementById("currentAdminSecretInput").value.trim();
+        const newSecret = document.getElementById("newAdminSecretInput").value.trim();
+        const confirmSecret = document.getElementById("confirmAdminSecretInput").value.trim();
+
+        const isValidCurrent = await verifyAdminSecret(currentSecret);
+        if (!isValidCurrent) {
+          resetChangePasswordForm("", false);
+          const feedbackEl = document.getElementById("changePasswordFeedback");
+          feedbackEl.textContent = "Password/PIN saat ini tidak sesuai.";
+          feedbackEl.className = "text-xs font-bold rounded-xl px-3 py-2.5 bg-red-50 text-red-700 border border-red-200";
+          feedbackEl.classList.remove("hidden");
+          document.getElementById("currentAdminSecretInput").focus();
+          return;
+        }
+
+        if (newSecret.length < 4) {
+          const feedbackEl = document.getElementById("changePasswordFeedback");
+          feedbackEl.textContent = "Password/PIN baru minimal 4 karakter.";
+          feedbackEl.className = "text-xs font-bold rounded-xl px-3 py-2.5 bg-red-50 text-red-700 border border-red-200";
+          feedbackEl.classList.remove("hidden");
+          document.getElementById("newAdminSecretInput").focus();
+          return;
+        }
+
+        if (newSecret !== confirmSecret) {
+          const feedbackEl = document.getElementById("changePasswordFeedback");
+          feedbackEl.textContent = "Konfirmasi password/PIN baru tidak sama.";
+          feedbackEl.className = "text-xs font-bold rounded-xl px-3 py-2.5 bg-red-50 text-red-700 border border-red-200";
+          feedbackEl.classList.remove("hidden");
+          document.getElementById("confirmAdminSecretInput").focus();
+          return;
+        }
+
+        const nextHash = await hashSecretValue(newSecret);
+        storeConfig = {
+          ...storeConfig,
+          adminSecretHash: nextHash,
+          adminPin: ""
+        };
+
+        saveAllData("update_admin_secret");
+        applyStoreConfigToUI();
+        resetChangePasswordForm("Password/PIN admin berhasil diperbarui.", true);
+        showToast("Password/PIN admin berhasil diperbarui");
       });
 
-      // Fitur Backup / Export / Import JSON
+      // Fitur Backup / Export / Import JSON (jangan mengekspor hash rahasia secara polos jika tidak perlu)
       function buildExportPayload() {
+        const { adminPin, adminSecretHash, ...safeStore } = storeConfig;
         return {
           exportedAt: new Date().toISOString(),
-          store: storeConfig,
+          store: safeStore,
           categories,
           products
         };
@@ -2918,14 +3103,20 @@
 
       // Modal Login PIN Admin
       function openAdminLoginModal() {
-        document.getElementById("adminLoginPinInput").value = "";
+        const loginInput = document.getElementById("adminLoginPinInput");
+        loginInput.value = "";
+        loginInput.type = "password";
+        document.querySelectorAll('#adminLoginModal .toggle-secret-btn').forEach((btn) => {
+          btn.textContent = "Lihat";
+        });
         document.getElementById("adminLoginError").classList.add("hidden");
         document.getElementById("adminLoginModal").classList.remove("hidden");
         document.body.style.overflow = "hidden";
-        setTimeout(() => document.getElementById("adminLoginPinInput").focus(), 80);
+        setTimeout(() => loginInput.focus(), 80);
       }
 
       function closeAdminLoginModal() {
+        document.getElementById("adminLoginPinInput").value = "";
         document.getElementById("adminLoginModal").classList.add("hidden");
         document.body.style.overflow = "";
       }
@@ -2937,16 +3128,17 @@
         if (e.target.id === "adminLoginModal") closeAdminLoginModal();
       });
 
-      document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const enteredPin = document.getElementById("adminLoginPinInput").value.trim();
-        const expectedPin = String(storeConfig.adminPin || "1234").trim();
+        const isAuthenticated = await verifyAdminSecret(enteredPin);
 
-        if (enteredPin === expectedPin) {
+        if (isAuthenticated) {
           closeAdminLoginModal();
           setWorkspaceMode(true);
           showToast("Masuk ke Halaman Admin");
         } else {
+          document.getElementById("adminLoginPinInput").value = "";
           document.getElementById("adminLoginError").classList.remove("hidden");
         }
       });
